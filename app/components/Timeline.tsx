@@ -116,8 +116,8 @@ export default function Timeline() {
 
         
 {/* SECTION INTRO */}
-<div className="timeline-intro relative isolate mb-12 min-h-[300px] overflow-hidden py-10 md:mb-16 md:min-h-[340px] md:py-12">
-
+<div className="timeline-intro relative isolate mb-12 min-h-[300px] w-full overflow-hidden py-10 md:mb-16 md:min-h-[340px] md:py-12">
+  
   {/* Animated background */}
   <div className="timeline-glow timeline-glow-one" />
   <div className="timeline-glow timeline-glow-two" />
