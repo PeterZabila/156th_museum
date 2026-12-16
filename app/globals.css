@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ========================================
+   TIMELINE INTRO BACKGROUND
+======================================== */
+
+.timeline-intro {
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 55% 45%,
+      rgba(181, 161, 107, 0.09),
+      transparent 55%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(181, 161, 107, 0.04),
+      transparent 70%
+    );
+}
+
+/* Animated blurred light shapes */
+
+.timeline-glow {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.timeline-glow-one {
+  width: 360px;
+  height: 360px;
+  top: -120px;
+  left: 35%;
+  background: rgba(181, 161, 107, 0.20);
+  animation: timeline-float-one 14s ease-in-out infinite alternate;
+}
+
+.timeline-glow-two {
+  width: 300px;
+  height: 300px;
+  top: 0;
+  right: 12%;
+  background: rgba(91, 112, 76, 0.22);
+  animation: timeline-float-two 18s ease-in-out infinite alternate;
+}
+
+.timeline-glow-three {
+  width: 220px;
+  height: 220px;
+  bottom: -100px;
+  left: 12%;
+  background: rgba(181, 161, 107, 0.14);
+  animation: timeline-float-three 16s ease-in-out infinite alternate;
+}
+
+/* Technical grid */
+
+.timeline-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+
+  mask-image: linear-gradient(
+    to right,
+    black,
+    transparent 95%
+  );
+}
+
+/* Floating animations */
+
+@keyframes timeline-float-one {
+  from {
+    transform: translate3d(-30px, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate3d(80px, 35px, 0) scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes timeline-float-two {
+  from {
+    transform: translate3d(20px, -20px, 0) scale(1);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: translate3d(-65px, 45px, 0) scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+@keyframes timeline-float-three {
+  from {
+    transform: translate3d(0, 15px, 0);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: translate3d(45px, -35px, 0);
+    opacity: 0.8;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-glow {
+    animation: none;
+  }
+}
+
+
+/* ========================================
+   AIR DEFENCE RADAR VISUAL
+======================================== */
+
+.timeline-radar {
+  position: absolute;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle,
+    rgba(117, 139, 91, 0.08) 0%,
+    rgba(117, 139, 91, 0.025) 45%,
+    transparent 72%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    circle,
+    black 35%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    circle,
+    black 35%,
+    transparent 75%
+  );
+}
+
+/* Concentric radar rings */
+
+.radar-ring {
+  position: absolute;
+  border: 1px solid rgba(181, 161, 107, 0.18);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radar-ring-one {
+  width: 150px;
+  height: 150px;
+}
+
+.radar-ring-two {
+  width: 290px;
+  height: 290px;
+}
+
+.radar-ring-three {
+  width: 440px;
+  height: 440px;
+}
+
+/* Radar crosshair */
+
+.radar-crosshair {
+  position: absolute;
+  background: rgba(181, 161, 107, 0.13);
+}
+
+.radar-crosshair-horizontal {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+}
+
+.radar-crosshair-vertical {
+  height: 100%;
+  width: 1px;
+  left: 50%;
+}
+
+/* Rotating radar sweep */
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(181, 161, 107, 0.015) 315deg,
+    rgba(181, 161, 107, 0.16) 355deg,
+    transparent 360deg
+  );
+
+  animation: radar-rotation 12s linear infinite;
+}
+
+/* Target markers */
+
+.radar-target {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c5ad70;
+  box-shadow: 0 0 12px rgba(197, 173, 112, 0.8);
+}
+
+.radar-target-one {
+  top: 27%;
+  left: 63%;
+  animation: radar-target-pulse 3s ease-in-out infinite;
+}
+
+.radar-target-two {
+  top: 61%;
+  left: 31%;
+  animation: radar-target-pulse 4s ease-in-out infinite 1s;
+}
+
+.radar-target-three {
+  top: 72%;
+  left: 67%;
+  animation: radar-target-pulse 3.5s ease-in-out infinite 2s;
+}
+
+/* Radar centre */
+
+.radar-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c5ad70;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px rgba(197, 173, 112, 0.8);
+}
+
+/* Animations */
+
+@keyframes radar-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radar-target-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 768px) {
+  .timeline-radar {
+    width: 320px;
+    height: 320px;
+    right: -120px;
+    top: 55%;
+    opacity: 0.35;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep,
+  .radar-target {
+    animation: none;
+    
+  }
+}
