@@ -1,6 +1,7 @@
 
-import Timeline from "./components/Timeline" 
+import Link from "next/link";
 import Image from "next/image";
+import Timeline from "./components/Timeline" 
 
 export default function Home() {
   return (
@@ -333,6 +334,7 @@ export default function Home() {
       </section>
 
 
+
 {/* DIGITAL ARCHIVE SECTION */}
 <section
   id="archive"
@@ -358,52 +360,55 @@ export default function Home() {
   <div className="grid gap-5 md:grid-cols-2">
 
     {/* PHOTOGRAPHIC ARCHIVE */}
-          <article className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden border border-white/10 p-7 md:min-h-[380px] md:p-10">
+    <a
+  href="/archive/photos"
+  className="group relative isolate flex min-h-[320px] cursor-pointer flex-col justify-end overflow-hidden border border-white/10 p-7 transition hover:border-[#b6a36a]/60 md:min-h-[380px] md:p-10"
+>
+      <Image
+        src="/images/buk.webp"
+        alt="Buk air defence system"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="pointer-events-none object-cover transition duration-700 group-hover:scale-105"
+      />
 
-            <Image
-              src="/images/buk.webp"
-              alt="Buk air defence system"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition duration-700 group-hover:scale-105"
-            />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10 transition duration-500 group-hover:via-black/70" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
+      <div className="relative z-10">
+        <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-[#b6a36a]">
+          01 / COLLECTION
+        </p>
 
-            <div className="relative z-10">
-              <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-[#b6a36a]">
-                01 / COLLECTION
-              </p>
+        <h3 className="text-2xl font-bold uppercase tracking-wide md:text-3xl">
+          Photographic Archive
+        </h3>
 
-              <h3 className="text-2xl font-bold uppercase tracking-wide md:text-3xl">
-                Photographic Archive
-              </h3>
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">
+          Historical and contemporary photographs documenting
+          the regiment's history, military service, people
+          and significant events.
+        </p>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">
-                Historical and contemporary photographs documenting
-                the regiment's history, military service, people
-                and significant events.
-              </p>
-
-              <span className="mt-7 inline-block text-xs font-semibold uppercase tracking-widest text-[#b6a36a] transition group-hover:translate-x-2">
-                Explore collection →
-              </span>
-            </div>
-          </article>
+        <span className="mt-7 inline-block text-xs font-semibold uppercase tracking-widest text-[#b6a36a] transition group-hover:translate-x-2">
+          Explore collection →
+        </span>
+      </div>
+    </a>
 
     {/* PERSONAL STORIES */}
-    <article className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden border border-white/10 p-7 md:min-h-[380px] md:p-10">
-
+    <a href="/archive/stories"
+  className="group relative isolate flex min-h-[320px] cursor-pointer flex-col justify-end overflow-hidden border border-white/10 p-7 transition hover:border-[#b6a36a]/60 md:min-h-[380px] md:p-10"
+>
       <Image
-              src="/images/persona.webp"
-              alt="Peronal stories of servicemembers" 
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition duration-700 group-hover:scale-105"
+        src="/images/persona.webp"
+        alt="Personal stories of servicemembers"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="object-cover transition duration-700 group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
 
-      
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10 transition duration-500 group-hover:via-black/70" />
+
       <div className="relative z-10">
         <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-[#b6a36a]">
           02 / COLLECTION
@@ -413,7 +418,7 @@ export default function Home() {
           Personal Stories
         </h3>
 
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">
           Biographies, memories, interviews and personal
           accounts of the servicemembers who shaped
           the regiment's history.
@@ -423,7 +428,7 @@ export default function Home() {
           Explore collection →
         </span>
       </div>
-    </article>
+    </a>
 
   </div>
 
@@ -433,6 +438,7 @@ export default function Home() {
     <span>Preserving history for future generations</span>
   </div>
 </section>
+
 
       {/* FOOTER */}
       <footer className="border-t border-white/10 px-8 py-8 text-center text-sm text-gray-500">
