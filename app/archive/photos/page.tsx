@@ -12,83 +12,121 @@ const categories = [
   "Historical moments",
 ];
 
-// Temporary demo photographs.
-// Replace these with real archive images when ready.
-const photographs = [
-  // EQUIPMENT — AIR DEFENCE SYSTEMS
+type Photograph = {
+  id: number;
+  src: string;
+  title: string;
+  category: string;
+  description: string;
+};
+
+const photographs: Photograph[] = [
   {
     id: 1,
     src: "/images/buk.webp",
     title: "Buk Air Defence System",
     category: "Equipment",
-    description:
-      "A sample photograph of the Buk air defence system.",
+    description: "A sample photograph of the Buk air defence system.",
   },
-
-  // PEOPLE
   {
     id: 4,
     src: "/images/mvg.webp",
     title: "People Behind the Mission",
     category: "People",
-    description:
-      "A sample image representing the people who serve in the regiment.",
+    description: "A sample image representing the people who serve in the regiment.",
   },
   {
     id: 5,
     src: "/images/persona.webp",
     title: "Portraits of Service",
     category: "People",
-    description:
-      "A placeholder for portraits and personal stories of service members.",
+    description: "A placeholder for portraits and personal stories of service members.",
   },
-
-  // OPERATIONS
   {
     id: 6,
     src: "/images/shilka.webp",
     title: "Field Operations",
     category: "Operations",
-    description:
-      "A sample image representing the operational history of the unit.",
+    description: "A sample image representing the operational history of the unit.",
   },
-  
-  // HISTORICAL MOMENTS
   {
     id: 8,
     src: "/images/history.webp",
     title: "The Road Through History",
     category: "Historical moments",
-    description:
-      "A sample image representing important moments in the regiment's history.",
-  }
+    description: "A sample image representing important moments in the regiment's history.",
+  },
 ];
 
-type Photograph = (typeof photographs)[number];
+function PhotoCard({
+  photo,
+  onSelect,
+  collectionLabel,
+  priority = false,
+}: {
+  photo: Photograph;
+  onSelect: (photo: Photograph) => void;
+  collectionLabel?: string;
+  priority?: boolean;
+}) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden border border-[#242720]/15 bg-[#E0DFD7]">
+      <button
+        type="button"
+        onClick={() => onSelect(photo)}
+        aria-label={`View ${photo.title}`}
+        className="relative block aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#BDBDB3] text-left"
+      >
+        <Image
+          src={photo.src}
+          alt={photo.title}
+          fill
+          priority={priority}
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          className="object-cover transition duration-700 group-hover:scale-[1.04]"
+        />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 transition group-hover:opacity-100" />
+
+        <span className="absolute bottom-4 right-4 border border-white/50 bg-black/25 px-3 py-2 text-[9px] uppercase tracking-[0.2em] text-white backdrop-blur-sm transition group-hover:bg-[#81794F]">
+          View photograph ↗
+        </span>
+      </button>
+
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <p className="mb-4 border-b border-[#242720]/15 pb-3 text-[10px] uppercase tracking-[0.2em] text-[#81794F]">
+          {collectionLabel || photo.category}
+        </p>
+
+        <h3 className="text-lg font-bold uppercase leading-tight tracking-tight md:text-xl">
+          {photo.title}
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-[#242720]/60">
+          {photo.description}
+        </p>
+
+        <p className="mt-auto border-t border-[#242720]/15 pt-4 mt-7 text-[9px] uppercase tracking-[0.2em] text-[#81794F]">
+          156th Regiment Archive
+        </p>
+      </div>
+    </article>
+  );
+}
 
 export default function PhotographicArchive() {
-  const [activeCategory, setActiveCategory] =
-    useState("All photographs");
+  const [activeCategory, setActiveCategory] = useState("All photographs");
+  const [selectedCollection, setSelectedCollection] = useState<string | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<Photograph | null>(null);
 
-  const [selectedCollection, setSelectedCollection] =
-    useState<string | null>(null);
-
-  const [selectedPhoto, setSelectedPhoto] =
-    useState<Photograph | null>(null);
-
-  // Filter photographs according to the active category.
   const filteredPhotos =
     activeCategory === "All photographs"
       ? photographs
-      : photographs.filter(
-          (photo) => photo.category === activeCategory
-        );
+      : photographs.filter((photo) => photo.category === activeCategory);
 
-  // Equipment has one collection: Air Defence Systems.
   const showEquipmentCollection =
     activeCategory === "Equipment" && !selectedCollection;
 
-  // Lock page scrolling and support Escape key in the image viewer.
   useEffect(() => {
     if (!selectedPhoto) return;
 
@@ -96,9 +134,7 @@ export default function PhotographicArchive() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedPhoto(null);
-      }
+      if (event.key === "Escape") setSelectedPhoto(null);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -191,12 +227,9 @@ export default function PhotographicArchive() {
         {/* EQUIPMENT COLLECTION */}
         {showEquipmentCollection && (
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-
             <button
               type="button"
-              onClick={() =>
-                setSelectedCollection("Air Defence Systems")
-              }
+              onClick={() => setSelectedCollection("Air Defence Systems")}
               className="group text-left"
             >
               <div className="relative aspect-[4/3] overflow-hidden border border-[#242720]/15 bg-[#BDBDB3]">
@@ -235,7 +268,6 @@ export default function PhotographicArchive() {
                 </p>
               </div>
             </button>
-
           </div>
         )}
 
@@ -262,51 +294,13 @@ export default function PhotographicArchive() {
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {filteredPhotos.map((photo, index) => (
-                <article
+                <PhotoCard
                   key={photo.id}
-                  className="group overflow-hidden border border-[#242720]/15 bg-[#E0DFD7]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPhoto(photo)}
-                    aria-label={`View ${photo.title}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#BDBDB3] text-left"
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.title}
-                      fill
-                      unoptimized={photo.src.startsWith("http")}
-                      priority={index === 0}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 transition group-hover:opacity-100" />
-
-                    <span className="absolute bottom-4 right-4 border border-white/50 bg-black/25 px-3 py-2 text-[9px] uppercase tracking-[0.2em] text-white backdrop-blur-sm transition group-hover:bg-[#81794F]">
-                      View photograph ↗
-                    </span>
-                  </button>
-
-                  <div className="p-6">
-                    <p className="mb-4 border-b border-[#242720]/15 pb-3 text-[10px] uppercase tracking-[0.2em] text-[#81794F]">
-                      Air Defence Systems
-                    </p>
-
-                    <h4 className="text-lg font-bold uppercase leading-tight tracking-tight md:text-xl">
-                      {photo.title}
-                    </h4>
-
-                    <p className="mt-4 text-sm leading-6 text-[#242720]/60">
-                      {photo.description}
-                    </p>
-
-                    <p className="mt-7 border-t border-[#242720]/15 pt-4 text-[9px] uppercase tracking-[0.2em] text-[#81794F]">
-                      156th Regiment Archive
-                    </p>
-                  </div>
-                </article>
+                  photo={photo}
+                  onSelect={setSelectedPhoto}
+                  collectionLabel="Air Defence Systems"
+                  priority={index === 0}
+                />
               ))}
             </div>
           </div>
@@ -317,51 +311,12 @@ export default function PhotographicArchive() {
           filteredPhotos.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {filteredPhotos.map((photo, index) => (
-                <article
+                <PhotoCard
                   key={photo.id}
-                  className="group overflow-hidden border border-[#242720]/15 bg-[#E0DFD7]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPhoto(photo)}
-                    aria-label={`View ${photo.title}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#BDBDB3] text-left"
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.title}
-                      fill
-                      unoptimized={photo.src.startsWith("http")}
-                      priority={index === 0}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 transition group-hover:opacity-100" />
-
-                    <span className="absolute bottom-4 right-4 border border-white/50 bg-black/25 px-3 py-2 text-[9px] uppercase tracking-[0.2em] text-white backdrop-blur-sm transition group-hover:bg-[#81794F]">
-                      View photograph ↗
-                    </span>
-                  </button>
-
-                  <div className="p-6">
-                    <p className="mb-4 border-b border-[#242720]/15 pb-3 text-[10px] uppercase tracking-[0.2em] text-[#81794F]">
-                      {photo.category}
-                    </p>
-
-                    <h3 className="text-lg font-bold uppercase leading-tight tracking-tight md:text-xl">
-                      {photo.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-6 text-[#242720]/60">
-                      {photo.description}
-                    </p>
-
-                    <p className="mt-7 border-t border-[#242720]/15 pt-4 text-[9px] uppercase tracking-[0.2em] text-[#81794F]">
-                      156th Regiment Archive
-                    </p>
-                  </div>
-                </article>
+                  photo={photo}
+                  onSelect={setSelectedPhoto}
+                  priority={index === 0}
+                />
               ))}
             </div>
           ) : (
@@ -369,14 +324,12 @@ export default function PhotographicArchive() {
               <p className="text-sm uppercase tracking-[0.2em] text-[#81794F]">
                 Collection in preparation
               </p>
-
               <p className="mt-3 text-sm text-[#242720]/50">
                 Photographs for this category will be added soon.
               </p>
             </div>
           )
         )}
-
       </section>
 
       {/* IMAGE VIEWER */}
@@ -406,7 +359,6 @@ export default function PhotographicArchive() {
                 src={selectedPhoto.src}
                 alt={selectedPhoto.title}
                 fill
-                unoptimized={selectedPhoto.src.startsWith("http")}
                 sizes="(max-width: 768px) 100vw, 90vw"
                 className="object-contain"
               />
@@ -436,7 +388,6 @@ export default function PhotographicArchive() {
       <footer className="border-t border-[#242720]/15 px-6 py-8 text-center text-xs text-[#242720]/40">
         © 2026 156th Anti-Aircraft Missile Regiment
       </footer>
-
     </main>
   );
 }
